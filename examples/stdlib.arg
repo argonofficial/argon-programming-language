@@ -1,0 +1,45 @@
+// New built-in modules and the parse_* functions. Run: argon run examples/stdlib.arg
+// '#builtin' makes sure the built-in module is used even if an io.arg exists next to this file.
+#builtin import io
+import json
+import path
+import encoding
+import network
+from os import create_dir
+
+// ---- parsing
+outln(parse_int("ff", 16), parse_int("1_000"), parse_float("2.5e2"), parse_bool("yes"), parse_number("7"))
+contain {
+    parse_int("12x")
+} recover ValueError as e {
+    outln("rejected:", e.message)
+}
+
+// ---- path, io, json, encoding
+let dir = path.join(io.temp_dir(), "argon-stdlib-demo")
+create_dir(dir)
+let file = path.join(dir, "config.json")
+
+let settings: Map of String, Any = { "name": "demo", "retries": 3, "ratio": 0.5 }
+json.save(file, settings)
+let back = json.load(file)
+outln(back["name"], back["retries"] + 1, path.basename(file), path.extension(file))
+
+let h = io.open(path.join(dir, "log.txt"), "w")
+io.write_line(h, "first")
+io.write_line(h, "second")
+io.close(h)
+outln(io.read_lines(path.join(dir, "log.txt")), io.walk(dir))
+outln(encoding.base64_encode("Argon"), encoding.hex_encode("Hi"), encoding.url_encode("a b&c"))
+io.remove_tree(dir)
+
+// ---- network: a TCP echo on this computer
+let server = network.tcp_listen("127.0.0.1", 0)
+let client = network.tcp_connect("127.0.0.1", network.local_port(server))
+let peer = network.tcp_accept(server)
+network.send(client, "hello\n")
+network.send(peer, "echo: " + network.receive_line(peer) + "\n")
+outln(network.receive_line(client))
+network.close(client)
+network.close(peer)
+network.close(server)

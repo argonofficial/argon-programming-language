@@ -1,0 +1,28 @@
+// Argon loops, counters and the new built-ins
+
+for (i in 1..5) {
+    out(i, "")
+}
+outln()
+
+for (i in 10..0 step -5) {
+    out(i, "")
+}
+outln()
+
+let total = 0
+for (n in 0..<4) {
+    total += n
+}
+outln("total:", total)
+
+let words = "the quick brown fox".split(" ")
+for (i, w in words) {
+    outln(i, w.upper())
+}
+
+let count = 0
+while count < 3 {
+    count++
+}
+outln("count:", count, "max:", max(count, 10), "typed:", typeof(count))

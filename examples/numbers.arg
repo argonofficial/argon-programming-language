@@ -1,0 +1,40 @@
+import numeric
+
+fn factorial(n: LongInt) -> LongInt {
+    if n <= 1L { return 1L }
+    return n * factorial(n - 1L)
+}
+
+outln("30! =", factorial(30L))
+outln("2^200 =", pow(2L, 200))
+
+outln("Float:  ", 0.1 + 0.2 == 0.3)
+outln("Decimal:", 0.1D + 0.2D == 0.3D)
+
+fn total(prices: Decimal[], tax: Decimal) -> Decimal {
+    let sum: Decimal = 0D
+    for (price in prices) { sum = sum + price }
+    return numeric.round(sum * (1D + tax), 2)
+}
+outln("Order total:", total([19.99D, 5.01D, 0.10D], 0.0825D))
+
+outln("1/3 as Decimal:    ", 1D / 3D)
+outln("1/3 as LongDecimal: ", 1LD / 3LD)
+outln("1/3 as LongFloat:   ", 1LF / 3LF)
+outln("sqrt(2) to 30 digits:", numeric.sqrt(2))
+
+let big: LongInt = 123456789012345678901234567890L
+outln(big * big, big % 97L, big / 1000000000000L)
+outln(typeof(big), typeof(1.5D), typeof(1.5LD), typeof(1.5LF), typeof(1 + 2L))
+
+outln(longint("98765432109876543210") + 1L, decimal(0.1), longfloat(2))
+outln(int(42L), float(2.5D), 5L == 5, 0.5 == 0.5D)
+
+let found: LongInt? = null
+outln(found == null)
+found = 7L
+outln(found + 1L)
+
+let mixed: Any = 1.5
+contain as problem { outln(5L + mixed) }
+outln(problem.type, "-", problem.message)

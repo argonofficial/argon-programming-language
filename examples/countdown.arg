@@ -1,0 +1,21 @@
+fn countdown(seconds: Any) {
+    let i = seconds
+
+    while i > 0 {
+        out("\r\x1b[2KCountdown: " + i)
+        flush()
+
+        let ticks = 0
+        while ticks < 2350000 {
+            ticks++
+        }
+
+        i--
+    }
+
+    out("\r\x1b[2KTime's up!")
+    outln("")
+    flush()
+}
+
+countdown(5)

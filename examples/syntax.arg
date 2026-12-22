@@ -1,0 +1,66 @@
+// String interpolation, `if` as a value, slices, `??` / `?.`, methods and generic arrays.
+
+// f"..." inserts the text of expressions; {{ and }} are literal braces.
+let name = "Ada"
+let items = 3
+outln(f"Hello {name}, you have {items + 1} items {{braces}}")
+
+// `if` as a value needs both branches.
+fn grade(score: Int) -> String {
+    return if score >= 90 { "A" } else if score >= 80 { "B" } else { "C" }
+}
+outln(grade(95), grade(85), grade(40))
+
+// Slices use the ranges of `for`: `..` includes the end, `..<` excludes it; negative
+// bounds count from the end.
+let digits = [0, 1, 2, 3, 4, 5]
+outln(digits[1..3], digits[1..<3], digits[4..], digits[..1], digits[-2..])
+let word = "hello world"
+outln(word[0..4], word[-5..], digits[-1])
+
+// ?? gives a default for null, ?. stops at null.
+struct User {
+    name: String?
+}
+let anonymous = User(null)
+let named = User("bo")
+outln(anonymous?.name ?? "nobody", named?.name ?? "nobody")
+let nothing: String? = null
+outln(nothing?.upper(), "abc"?.upper())
+
+// Methods of structs and enums: `impl`, with `self` first.
+struct Rect {
+    w: Int
+    h: Int
+}
+impl Rect {
+    fn area(self) -> Int {
+        return self.w * self.h
+    }
+    fn grow(self, by: Int) -> Rect {
+        return Rect(self.w + by, self.h + by)
+    }
+}
+struct Circle {
+    r: Int
+}
+impl Circle {
+    fn area(self) -> Int {
+        return 3 * self.r * self.r
+    }
+}
+let r = Rect(2, 3)
+outln(r.area(), r.grow(1).area())
+let shapes: Any[] = [r, Circle(2)]
+let total = 0
+for (s in shapes) {
+    total += s.area()
+}
+outln("total area:", total)
+
+// Generic arrays: T[] is an array of the type parameter.
+fn first of T(items: T[]) -> T {
+    return items[0]
+}
+let numbers: Int[] = [7, 8]
+outln(first(numbers) + 1, first(["x", "y"]))

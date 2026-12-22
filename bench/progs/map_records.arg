@@ -1,0 +1,10 @@
+let rows = []
+let total = 0
+for (i in 0..<2400000) {
+    let rec = { id: i, name: "user", score: 1.5 }
+    if i % 100 == 0 {
+        rows.push(rec)
+    }
+    total = total + rec["id"]
+}
+outln(total, rows.length)

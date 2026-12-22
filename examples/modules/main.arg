@@ -1,0 +1,11 @@
+import calc
+import calc as m
+import database
+import database
+import collections.box
+from calc import add as sum
+from collections.box import Container, identity
+
+database.connect()
+outln(calc.add(10, 20), calc.subtract(20, 5), m.add(1, 2), sum(3, 4))
+outln(identity(100), Container of Int(7), box.identity of String("hi"))

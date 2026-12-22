@@ -1,0 +1,23 @@
+struct Node {
+    id: Int
+    links: Any[]
+}
+
+let keep = Node(7, [])
+keep.links.push(keep)
+
+let i = 0
+while i < 50000 {
+    let n = Node(i, [])
+    n.links.push(n)
+    let a = Node(i, [])
+    let b = Node(i, [a])
+    a.links.push(b)
+    let arr = []
+    arr.push(arr)
+    let m = Map of String, Any {}
+    m["me"] = m
+    i = i + 1
+}
+outln(keep.links[0].links[0].id)
+outln(keep.links.length)

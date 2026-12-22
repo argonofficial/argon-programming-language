@@ -1,0 +1,13 @@
+fn make() {
+    let c = 0
+    return fn() {
+        c += 1
+        return c
+    }
+}
+let f = make()
+let s = 0
+for (i in 0..<3000000) {
+    s = f()
+}
+outln(s)

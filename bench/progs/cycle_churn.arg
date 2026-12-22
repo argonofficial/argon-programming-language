@@ -1,0 +1,13 @@
+struct Node {
+    id: Int
+    links: Any[]
+}
+let kept = 0
+for (i in 0..<2400000) {
+    let n = Node(i, [])
+    n.links.push(n)
+    let a = []
+    a.push(a)
+    kept = kept + n.id % 2
+}
+outln(kept)

@@ -1,0 +1,34 @@
+// Mappings: key-value collections.
+
+// Inferred: identifier keys are String keys. The values are all Int, so this is a
+// `Map of String, Int` and only accepts Int values.
+let scores = {
+    Jeck: 95,
+    Alex: 88,
+    John: 91
+}
+scores["Zed"] = 70
+outln(scores["Jeck"], scores.length)
+
+// Explicit types use the same `of` syntax as generics.
+let ages = Map of String, Int {}
+ages["Ann"] = 31
+outln(ages.contains("Ann"), ages.contains("Bob"))
+
+// Iteration follows insertion order and gives the key first.
+for name, score in scores {
+    outln(name, score)
+}
+
+// Mixed values widen to Any; mappings nest.
+let player = { name: "Jeck", stats: { health: 100, mana: 50 } }
+player["stats"]["health"] = 90
+outln(player)
+
+// Generic functions work with mappings.
+fn get_value of K, V(data: Map of K, V, key: K) -> V {
+    return data[key]
+}
+outln(get_value(scores, "Alex"))
+outln(scores.keys())
+outln(scores.values())

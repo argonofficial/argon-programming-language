@@ -1,0 +1,31 @@
+// Argon acceptance example: typing, arithmetic, branching and loops.
+let name: String = "Argon"
+let age: Int = 14
+
+let number = 100
+number = "Dynamic typing works"
+
+outln("Welcome to Argon")
+outln(name)
+outln(age)
+outln(number)
+
+let a = 10
+let b = 20
+
+outln(a + b)
+outln(a * b)
+outln((a + b) * 2)
+
+if a < b {
+    outln("Comparison works")
+} else {
+    outln("Comparison failed")
+}
+
+let count = 0
+
+while count < 3 {
+    outln(count)
+    count = count + 1
+}

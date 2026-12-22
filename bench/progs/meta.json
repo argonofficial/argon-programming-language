@@ -1,0 +1,34 @@
+{
+ "loop_sum": {
+  "computations": 20000000,
+  "note": "integer loop, no allocation"
+ },
+ "fib": {
+  "computations": 7049155,
+  "note": "recursive calls, no allocation"
+ },
+ "native_calls": {
+  "computations": 8000000,
+  "note": "math.sqrt native call per iteration"
+ },
+ "typed_array_sum": {
+  "computations": 4000000,
+  "note": "Int[] push + sum (typed arrays are not tracked)"
+ },
+ "alloc_churn": {
+  "computations": 2400000,
+  "note": "4 short-lived acyclic containers per iteration (worst case for bookkeeping)"
+ },
+ "map_records": {
+  "computations": 2400000,
+  "note": "one Map of String, Any per iteration, 1% kept"
+ },
+ "live_heap": {
+  "computations": 1600000,
+  "note": "build 200k live structs (400k containers), then read them all"
+ },
+ "cycle_churn": {
+  "computations": 2400000,
+  "note": "a self-referencing struct and array per iteration (garbage that Rc cannot free)"
+ }
+}

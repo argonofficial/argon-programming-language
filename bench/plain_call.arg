@@ -1,0 +1,8 @@
+fn g(c: Int) {
+    return c + 1
+}
+let s = 0
+for (i in 0..<3000000) {
+    s = g(s)
+}
+outln(s)

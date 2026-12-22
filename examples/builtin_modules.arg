@@ -1,0 +1,12 @@
+from timer import seconds, now, elapsed
+from math import sqrt, pow, PI
+from random import randint, choice
+from os import platform, file_exists
+
+let start = now()
+outln("Starting...")
+outln(sqrt(16), pow(2, 10), PI)
+outln(randint(1, 6), choice(["red", "green", "blue"]))
+outln(platform(), file_exists("."))
+seconds(0.5)
+outln("Finished after", elapsed(start) >= 0.5)

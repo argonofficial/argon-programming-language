@@ -1,0 +1,162 @@
+{
+ "loop_sum": {
+  "computations": 20000000,
+  "note": "integer loop, no allocation",
+  "reps": 5,
+  "gc_stats": "gc: 0 collections, 0 containers tracked, 0 cyclic containers freed, 0 live after last, pause total 0.000 ms, max 0.000 ms",
+  "off": {
+   "median_s": 2.7317997069999933,
+   "min_s": 2.713268986999992,
+   "max_s": 2.769996142999986,
+   "per_sec": 7321180.959479489,
+   "peak_rss_mb": 9.21875
+  },
+  "on": {
+   "median_s": 2.7476957380000044,
+   "min_s": 2.7383269909999797,
+   "max_s": 2.7897233669999935,
+   "per_sec": 7278826.299216674,
+   "peak_rss_mb": 9.21875
+  }
+ },
+ "fib": {
+  "computations": 7049155,
+  "note": "recursive calls, no allocation",
+  "reps": 5,
+  "gc_stats": "gc: 0 collections, 0 containers tracked, 0 cyclic containers freed, 0 live after last, pause total 0.000 ms, max 0.000 ms",
+  "off": {
+   "median_s": 1.423866361999984,
+   "min_s": 1.408852596999992,
+   "max_s": 1.429751949000007,
+   "per_sec": 4950713.906955883,
+   "peak_rss_mb": 9.25390625
+  },
+  "on": {
+   "median_s": 1.415091569999987,
+   "min_s": 1.4102269629999853,
+   "max_s": 1.4261594259999981,
+   "per_sec": 4981412.616287485,
+   "peak_rss_mb": 9.25390625
+  }
+ },
+ "native_calls": {
+  "computations": 8000000,
+  "note": "math.sqrt native call per iteration",
+  "reps": 5,
+  "gc_stats": "gc: 0 collections, 0 containers tracked, 0 cyclic containers freed, 0 live after last, pause total 0.000 ms, max 0.000 ms",
+  "off": {
+   "median_s": 1.1015176840000152,
+   "min_s": 1.1000461929999972,
+   "max_s": 1.1119700249999767,
+   "per_sec": 7262706.82368808,
+   "peak_rss_mb": 9.26171875
+  },
+  "on": {
+   "median_s": 1.103159507999976,
+   "min_s": 1.0988414939999984,
+   "max_s": 1.1063819139999964,
+   "per_sec": 7251897.791738177,
+   "peak_rss_mb": 9.26171875
+  }
+ },
+ "typed_array_sum": {
+  "computations": 4000000,
+  "note": "Int[] push + sum (typed arrays are not tracked)",
+  "reps": 7,
+  "gc_stats": "gc: 0 collections, 0 containers tracked, 0 cyclic containers freed, 0 live after last, pause total 0.000 ms, max 0.000 ms",
+  "off": {
+   "median_s": 1.4447978119999902,
+   "min_s": 1.4256841740000112,
+   "max_s": 1.5072144710000117,
+   "per_sec": 2768553.472864774,
+   "peak_rss_mb": 95.21484375
+  },
+  "on": {
+   "median_s": 1.4422232320000035,
+   "min_s": 1.4325277109999917,
+   "max_s": 1.457735839999998,
+   "per_sec": 2773495.7468775474,
+   "peak_rss_mb": 95.27734375
+  }
+ },
+ "alloc_churn": {
+  "computations": 2400000,
+  "note": "4 short-lived acyclic containers per iteration (worst case for bookkeeping)",
+  "reps": 5,
+  "gc_stats": "gc: 959 collections, 9600000 containers tracked, 0 cyclic containers freed, 4 live after last, pause total 93.426 ms, max 1.206 ms",
+  "off": {
+   "median_s": 1.1457042319999857,
+   "min_s": 1.1320909410000013,
+   "max_s": 1.1778609619999827,
+   "per_sec": 2094781.4741073854,
+   "peak_rss_mb": 9.26953125
+  },
+  "on": {
+   "median_s": 1.421664313000008,
+   "min_s": 1.4093175410000072,
+   "max_s": 1.445567849000014,
+   "per_sec": 1688162.2321485302,
+   "peak_rss_mb": 9.26953125
+  }
+ },
+ "map_records": {
+  "computations": 2400000,
+  "note": "one Map of String, Any per iteration, 1% kept",
+  "reps": 7,
+  "gc_stats": "gc: 129 collections, 2400001 containers tracked, 0 cyclic containers freed, 23911 live after last, pause total 350.920 ms, max 8.811 ms",
+  "off": {
+   "median_s": 1.9293090569999833,
+   "min_s": 1.918325540999973,
+   "max_s": 2.0070841950000045,
+   "per_sec": 1243968.6587756586,
+   "peak_rss_mb": 15.4921875
+  },
+  "on": {
+   "median_s": 2.439002529999982,
+   "min_s": 2.3402416289999906,
+   "max_s": 2.7019934930000034,
+   "per_sec": 984008.8193758527,
+   "peak_rss_mb": 23.70703125
+  }
+ },
+ "live_heap": {
+  "computations": 1600000,
+  "note": "build 200k live structs (400k containers), then read them all",
+  "reps": 7,
+  "gc_stats": "gc: 5 collections, 1600001 containers tracked, 0 cyclic containers freed, 810000 live after last, pause total 151.100 ms, max 108.461 ms",
+  "off": {
+   "median_s": 0.5282877979999796,
+   "min_s": 0.5192321729999776,
+   "max_s": 0.5502151270000013,
+   "per_sec": 3028652.1968846642,
+   "peak_rss_mb": 217.24609375
+  },
+  "on": {
+   "median_s": 0.669837412000021,
+   "min_s": 0.6607250909999891,
+   "max_s": 0.7135995639999919,
+   "per_sec": 2388639.34939476,
+   "peak_rss_mb": 229.4296875
+  }
+ },
+ "cycle_churn": {
+  "computations": 2400000,
+  "note": "a self-referencing struct and array per iteration (garbage that Rc cannot free)",
+  "reps": 7,
+  "gc_stats": "gc: 719 collections, 7200000 containers tracked, 7189997 cyclic containers freed, 3 live after last, pause total 394.615 ms, max 2.189 ms",
+  "off": {
+   "median_s": 1.7201575059999925,
+   "min_s": 1.5835151269999983,
+   "max_s": 1.8868185970000013,
+   "per_sec": 1395221.07227314,
+   "peak_rss_mb": 1285.57421875
+  },
+  "on": {
+   "median_s": 1.7011452969999823,
+   "min_s": 1.634588076,
+   "max_s": 1.7357320630000004,
+   "per_sec": 1410814.234523334,
+   "peak_rss_mb": 9.23828125
+  }
+ }
+}

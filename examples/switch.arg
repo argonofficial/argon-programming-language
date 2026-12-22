@@ -1,0 +1,67 @@
+// Argon Unified Switch (AUS): one keyword, every kind of matching
+
+// Values and alternatives
+let day = 6
+switch day {
+    case 1 | 2 | 3 | 4 | 5 => outln("Weekday")
+    case 6 | 7 => outln("Weekend")
+    default => outln("Invalid day")
+}
+
+// Inclusive ranges, extraction with `as`, guards with `when`
+let speed = 70
+switch speed {
+    case 0 => outln("Stopped")
+    case 1..100 as value when value > 50 => outln("High speed: " + value)
+    case 1..100 as value => outln("Normal speed: " + value)
+    default => outln("Invalid speed")
+}
+
+// Runtime types
+fn describe(input) {
+    return switch input {
+        case Int as number when number > 100 => "Large integer " + number
+        case Int as number => "Integer " + number
+        case Float as decimal => "Float " + decimal
+        case String as text => "String " + text
+        case Bool => "Bool"
+        default => "Unsupported"
+    }
+}
+outln(describe(500))
+outln(describe(7))
+outln(describe(2.5))
+outln(describe("hi"))
+outln(describe(true))
+outln(describe(null))
+
+// A switch is an expression too
+for (score in 60..100 step 20) {
+    let rank = switch score {
+        case 90..100 => "Excellent"
+        case 80..89 => "Very Good"
+        case 70..79 => "Good"
+        default => "Needs Improvement"
+    }
+    outln(score, rank)
+}
+
+// Blocks, and break/continue reach the enclosing loop
+for (i in 1..6) {
+    switch i {
+        case 2 => continue
+        case 5 => {
+            outln("stop at", i)
+            break
+        }
+        default => outln("item", i)
+    }
+}
+
+// Half-open ranges: `lo..<hi` leaves `hi` out
+let level = 50
+outln(switch level {
+    case 0..<50 => "low"
+    case 50..<90 => "mid"
+    default => "high"
+})

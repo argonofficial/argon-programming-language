@@ -1,0 +1,5 @@
+outln("Database module initialized")
+
+export fn connect() {
+    outln("Connected")
+}

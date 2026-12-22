@@ -1,0 +1,19 @@
+// Argon interactive input example
+
+let username
+
+out("Enter your username: ")
+in(username)
+
+out("Hello, ")
+outln(username)
+
+// Input as an expression
+
+let favorite = in(input)
+outln("Your favorite thing is: " + favorite)
+
+// Null variable
+
+let temporary
+outln(temporary)

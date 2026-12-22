@@ -1,0 +1,14 @@
+// A module: private by default, `export` makes a declaration visible.
+export fn add(a: Int, b: Int) -> Int {
+    return a + b
+}
+
+fn subtract(a: Int, b: Int) -> Int {
+    return a - b
+}
+
+fn internal_calculation() {
+    outln("Private function")
+}
+
+export subtract

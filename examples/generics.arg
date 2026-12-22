@@ -1,0 +1,58 @@
+// Generic functions, structs and enums (declared with `of`)
+
+fn identity of T(value: T) -> T {
+    return value
+}
+let number = identity(100)            // inferred: Int
+let name = identity of String("Argon") // explicit
+outln(number + 1, name.upper())
+
+fn create_pair of A, B(first: A, second: B) {
+    outln(first)
+    outln(second)
+}
+create_pair(10, "Hello")
+create_pair of Int, String(10, "Hello")
+
+struct Container of T {
+    value: T
+}
+struct Pair of A, B {
+    first: A
+    second: B
+}
+let data = Pair(Container(100), Container("Argon"))
+outln(data.first.value + 1, data.second.value.length)
+data.first.value = 5
+outln(data.first)
+
+enum Option of T {
+    Some(T)
+    None
+}
+enum Result of T, E {
+    Ok(T)
+    Err(E)
+}
+
+fn divide(a: Int, b: Int) -> Result of Int, String {
+    if b == 0 {
+        return Result.Err("division by zero")
+    }
+    return Result.Ok(a / b)
+}
+
+fn show(r: Result of Int, String) -> String {
+    return switch r {
+        case Result.Ok(value) => "Success: " + value
+        case Result.Err(error) => "Error: " + error
+    }
+}
+outln(show(divide(10, 2)))
+outln(show(divide(1, 0)))
+
+let value = Option of Int.Some(100)
+switch value {
+    case Option.Some(n) => outln(n)
+    case Option.None => outln("No value")
+}

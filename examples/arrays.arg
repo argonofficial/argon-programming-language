@@ -1,0 +1,50 @@
+// Argon array demonstration
+
+let numbers: Int[] = [10, 20, 30]
+
+outln("Original:")
+outln(numbers)
+
+numbers.push(40)
+numbers.push(50)
+
+outln("After push:")
+outln(numbers)
+
+outln("Array length:")
+outln(numbers.length)
+
+outln("First element:")
+outln(numbers[0])
+
+numbers[0] = 100
+
+outln("After modification:")
+outln(numbers)
+
+outln("Contains 30:")
+outln(numbers.contains(30))
+
+let removed = numbers.pop()
+
+outln("Removed:")
+outln(removed)
+
+outln("After pop:")
+outln(numbers)
+
+numbers.remove(1)
+
+outln("After remove:")
+outln(numbers)
+
+let extra = [60, 70]
+let combined = numbers + extra
+
+outln("Combined:")
+outln(combined)
+
+numbers.clear()
+
+outln("After clear:")
+outln(numbers)

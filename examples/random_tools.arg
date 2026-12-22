@@ -1,0 +1,24 @@
+import random
+import urandom
+
+random.seed(2024)
+let deck = ["A", "K", "Q", "J", "10", "9"]
+let first = random.shuffled(deck)
+
+random.seed(2024)
+let again = random.shuffled(deck)
+outln("same seed, same shuffle:", first == again)
+outln("original untouched:", deck)
+
+outln("hand:", len(random.sample(deck, 3)), "cards")
+outln("rolls:", len(random.choices([1, 2, 3, 4, 5, 6], 10)))
+outln("loaded die:", random.weighted(["win", "lose"], [0, 1]))
+outln("password:", len(random.string(16)), "characters")
+outln("random 100-bit number:", random.longint(100) < pow(2L, 100))
+
+let total = 0.0
+for (i in 0..<1000) { total = total + random.gauss(50, 10) }
+outln("mean of 1000 normal draws is near 50:", total / 1000 > 45.0 && total / 1000 < 55.0)
+
+outln("secure bytes:", len(urandom.bytes(16)))
+outln("token:", len(urandom.token(16)), "characters, id:", len(urandom.uuid4()))

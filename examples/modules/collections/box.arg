@@ -1,0 +1,7 @@
+export struct Container of T {
+    value: T
+}
+
+export fn identity of T(value: T) -> T {
+    return value
+}

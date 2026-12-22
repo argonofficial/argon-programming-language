@@ -1,0 +1,14 @@
+struct C {
+    n: Int
+}
+impl C {
+    fn get(self) -> Int {
+        return self.n
+    }
+}
+let c = C(1)
+let s = 0
+for (i in 0..<3000000) {
+    s += c.get()
+}
+outln(s)

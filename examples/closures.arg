@@ -1,0 +1,74 @@
+// Closures: functions that use variables of the code around them.
+
+// A counter: every call of make_counter() makes a new variable `count`.
+fn make_counter() {
+    let count = 0
+    return fn() {
+        count += 1
+        return count
+    }
+}
+let a = make_counter()
+let b = make_counter()
+outln("counters:", a(), a(), a(), b())
+
+// A function that uses a variable declared before it (the variable is shared, not copied).
+let total = 0
+fn add_to_total(n: Int) {
+    total += n
+}
+add_to_total(5)
+add_to_total(7)
+outln("total:", total)
+
+// Every loop iteration has its own variables.
+let printers = []
+for (i in 1..3) {
+    printers.push(fn() {
+        return "item " + str(i)
+    })
+}
+for (p in printers) {
+    outln(p())
+}
+
+// A function that calls itself through its variable.
+let fact = fn(n: Int) -> Int {
+    if n <= 1 {
+        return 1
+    }
+    return n * fact(n - 1)
+}
+outln("5! =", fact(5))
+
+// Memoizing with a captured map.
+fn memoize(f) {
+    let cache = Map of Int, Int {}
+    return fn(n: Int) {
+        if cache.contains(n) {
+            return cache[n]
+        }
+        let result = f(n)
+        cache[n] = result
+        return result
+    }
+}
+let slow_square = fn(n: Int) {
+    outln("  computing", n)
+    return n * n
+}
+let fast_square = memoize(slow_square)
+outln(fast_square(4), fast_square(4), fast_square(5))
+
+// A function stored in a struct field is called as value.field(...).
+struct Button {
+    label: String
+    on_click: Fn
+}
+let clicks = 0
+let button = Button("OK", fn() {
+    clicks += 1
+    return clicks
+})
+button.on_click()
+outln(button.label, "clicked", button.on_click(), "times")

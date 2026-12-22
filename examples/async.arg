@@ -1,0 +1,47 @@
+// async fn, await and the tasks module. Run: argon run examples/async.arg
+import tasks
+import timer
+
+async fn fetch(name: String, seconds: Float) -> String {
+    outln("start", name)
+    await tasks.sleep(seconds)          // lets the other tasks run meanwhile
+    outln("finish", name)
+    return "got " + name
+}
+
+let t0 = timer.now()
+
+// Calling an async function creates a task; nothing runs until the main code waits.
+let slow = fetch("slow", 0.3)
+let fast = fetch("fast", 0.1)
+outln("created two tasks")
+outln(await slow, await fast)
+
+// all: wait for every task; the three sleeps overlap.
+let pages = await tasks.all([fetch("a", 0.1), fetch("b", 0.2), fetch("c", 0.15)])
+outln(pages)
+
+// race: the first to finish wins, the others keep running.
+outln(await tasks.race([fetch("tortoise", 0.3), fetch("hare", 0.05)]))
+
+// Errors travel to whoever awaits the task.
+async fn flaky(n: Int) {
+    await tasks.yield_now()
+    if n % 2 == 0 { raise ValueError("even number " + str(n)) }
+    return n
+}
+for n in 1..3 {
+    contain {
+        outln("flaky", n, "->", await flaky(n))
+    } recover ValueError as e {
+        outln("flaky", n, "failed:", e.message)
+    }
+}
+
+// Cancelling a task that waits.
+let sleeper = fetch("sleeper", 5.0)
+await tasks.sleep(0.05)
+tasks.cancel(sleeper)
+outln("sleeper is", tasks.status(sleeper))
+
+outln("elapsed under 1s:", timer.now() - t0 < 1.0)

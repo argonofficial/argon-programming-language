@@ -1,0 +1,6 @@
+from math import sqrt
+let acc = 0.0
+for (i in 0..<8000000) {
+    acc = acc + sqrt(i)
+}
+outln(acc > 0.0)

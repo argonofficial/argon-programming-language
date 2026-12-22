@@ -1,0 +1,50 @@
+name: tests
+
+on:
+  push:
+    branches-ignore: [badges]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update Rust
+        run: rustup update stable && rustup default stable
+      - name: Run the tests
+        run: cargo test --locked
+
+  # Draws the "passing" or "failed" badge shown in the README and stores it on the `badges` branch.
+  badge:
+    needs: test
+    if: >-
+      !cancelled() && github.event_name != 'pull_request' &&
+      github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: badges
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish the badge
+        env:
+          RESULT: ${{ needs.test.result }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          out="$(mktemp -d)"
+          sh .github/badge.sh "$RESULT" > "$out/tests.svg"
+          cd "$out"
+          git init -q
+          git checkout -q -b badges
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tests.svg
+          git commit -q -m "Update tests badge ($RESULT)"
+          git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" badges

@@ -1,0 +1,13 @@
+struct Node {
+    id: Int
+    links: Any[]
+}
+let items = []
+for (i in 0..<800000) {
+    items.push(Node(i, [i]))
+}
+let total = 0
+for (node in items) {
+    total = total + node.id
+}
+outln(total, items.length)

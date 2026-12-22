@@ -1,0 +1,11 @@
+struct Node {
+    id: Int
+    links: Any[]
+}
+let total = 0
+for (i in 0..<2400000) {
+    let p = Node(i, [i, i + 1])
+    let q = [p, [i]]
+    total = total + p.id + q.length
+}
+outln(total)

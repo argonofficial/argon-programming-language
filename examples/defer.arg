@@ -1,0 +1,45 @@
+// defer: cleanup that runs when the enclosing scope exits (last registered runs first)
+
+fn example() {
+    defer {
+        outln("First registered")
+    }
+    defer {
+        outln("Second registered")
+    }
+    outln("Main execution")
+}
+example()
+
+fn calculate() -> Int {
+    defer {
+        outln("Cleaning up")
+    }
+    return 100
+}
+outln(calculate())
+
+// Every iteration, including break and continue
+for (i in 1..4) {
+    defer {
+        outln("iteration cleanup", i)
+    }
+    if i == 2 {
+        continue
+    }
+    if i == 3 {
+        break
+    }
+    outln("running", i)
+}
+
+// Together with errors: the cleanup runs, then the error reaches the handler
+contain {
+    defer {
+        outln("Cleanup executed")
+    }
+    raise "Something went wrong"
+}
+recover error {
+    outln(error.message)
+}

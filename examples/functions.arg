@@ -1,0 +1,48 @@
+// Argon functions demonstration
+
+fn greet(name: String, message: String = "Welcome") {
+    outln(message + ", " + name)
+}
+
+greet("Jeck")
+greet("Jeck", "Hello")
+
+fn add(a: Int, b: Int) -> Int {
+    return a + b
+}
+
+let result = add(10, 20)
+outln(result)
+
+fn factorial(n: Int) -> Int {
+    if n <= 1 {
+        return 1
+    }
+
+    return n * factorial(n - 1)
+}
+
+outln(factorial(5))
+
+// Return type inference: no annotation needed.
+fn multiply(a: Int, b: Int) {
+    return a * b
+}
+
+outln(multiply(6, 7))
+
+// Functions are values.
+let operation = add
+outln(operation(10, 20))
+
+let calculate = fn(a: Int, b: Int) -> Int {
+    return a + b
+}
+
+outln(calculate(5, 10))
+
+// Functions without a return value return null.
+fn nothing() {
+}
+
+outln(nothing())

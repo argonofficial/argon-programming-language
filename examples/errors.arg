@@ -1,0 +1,60 @@
+// Error handling: contain, recover, raise, ensure
+
+fn withdraw(balance: Float, amount: Float) -> Float {
+    if (amount > balance) {
+        raise "Insufficient balance"
+    }
+    return balance - amount
+}
+
+// Contain a failure; the program continues after the block
+contain {
+    let result = 10 / 0
+    outln(result)
+}
+outln("Program continues")
+
+// Capture the error
+contain as err {
+    withdraw(10.0, 20.0)
+}
+if (err == null) {
+    outln("No error occurred")
+} else {
+    outln(err.type, err.code, err.message)
+}
+
+// Typed recovery, first match wins, general fallback last
+fn connect() {
+    raise NetworkError("server unreachable", "E_NET")
+}
+contain {
+    connect()
+}
+recover NetworkError as e {
+    outln("Network failure: " + e.message + " (" + e.code + ")")
+}
+recover PermissionError as e {
+    outln("Permission denied")
+}
+recover error {
+    outln("Unexpected error: " + error.message)
+}
+
+// Guaranteed cleanup, innermost first, and propagation with contain(true)
+contain {
+    contain(true) {
+        outln("working")
+        raise "step failed"
+    }
+    ensure {
+        outln("inner cleanup")
+    }
+}
+recover e {
+    outln("outer handled:", e.message)
+    outln("trace lines:", e.stack_trace.length)
+}
+ensure {
+    outln("outer cleanup")
+}

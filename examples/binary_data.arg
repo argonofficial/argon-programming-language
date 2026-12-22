@@ -1,0 +1,24 @@
+import binary
+import encoding
+
+outln("flags:", binary.to_binary(0b1011, 8))
+let flags = binary.set_bit(0, 5)
+outln(binary.get_bit(flags, 5), binary.get_bit(flags, 4), flags)
+
+outln("rotate:", binary.rotl(0x81, 1, 8), binary.rotr(1, 1, 8))
+outln("popcount:", binary.popcount(255), "leading zeros:", binary.leading_zeros(1))
+
+let packed = binary.to_bytes(0x01020304, 4)
+outln(packed, binary.to_bytes(0x01020304, 4, "little"))
+outln(binary.from_bytes(packed), binary.from_bytes([255, 254], true))
+
+let id = 123456789012345678901234567890L
+let id_bytes = binary.to_bytes(id, 16)
+outln(id_bytes)
+outln(binary.from_bytes_long(id_bytes) == id)
+
+let float_bytes = binary.from_float(1.5)
+outln(float_bytes, binary.to_float(float_bytes))
+
+outln(binary.bytes_xor([1, 2, 3], [255, 0, 3]))
+outln("crc32:", binary.crc32(encoding.to_bytes("123456789")))
